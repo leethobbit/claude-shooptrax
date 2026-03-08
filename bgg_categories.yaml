@@ -1,0 +1,257 @@
+categories:
+  - name: Abstract Strategy
+    bgg_id: 1009
+    url: https://boardgamegeek.com/boardgamecategory/1009/abstract-strategy
+  - name: Action / Dexterity
+    bgg_id: 1032
+    url: https://boardgamegeek.com/boardgamecategory/1032/action-dexterity
+  - name: Adventure
+    bgg_id: 1022
+    url: https://boardgamegeek.com/boardgamecategory/1022/adventure
+  - name: Age of Reason
+    bgg_id: 2726
+    url: https://boardgamegeek.com/boardgamecategory/2726/age-of-reason
+  - name: American Civil War
+    bgg_id: 1048
+    url: https://boardgamegeek.com/boardgamecategory/1048/american-civil-war
+  - name: American Indian Wars
+    bgg_id: 1108
+    url: https://boardgamegeek.com/boardgamecategory/1108/american-indian-wars
+  - name: American Revolutionary War
+    bgg_id: 1075
+    url: https://boardgamegeek.com/boardgamecategory/1075/american-revolutionary-war
+  - name: American West
+    bgg_id: 1055
+    url: https://boardgamegeek.com/boardgamecategory/1055/american-west
+  - name: Ancient
+    bgg_id: 1050
+    url: https://boardgamegeek.com/boardgamecategory/1050/ancient
+  - name: Animals
+    bgg_id: 1089
+    url: https://boardgamegeek.com/boardgamecategory/1089/animals
+  - name: Arabian
+    bgg_id: 1052
+    url: https://boardgamegeek.com/boardgamecategory/1052/arabian
+  - name: Aviation / Flight
+    bgg_id: 2650
+    url: https://boardgamegeek.com/boardgamecategory/2650/aviation-flight
+  - name: Bluffing
+    bgg_id: 1023
+    url: https://boardgamegeek.com/boardgamecategory/1023/bluffing
+  - name: Book
+    bgg_id: 1117
+    url: https://boardgamegeek.com/boardgamecategory/1117/book
+  - name: Card Game
+    bgg_id: 1002
+    url: https://boardgamegeek.com/boardgamecategory/1002/card-game
+  - name: Children's Game
+    bgg_id: 1041
+    url: https://boardgamegeek.com/boardgamecategory/1041/childrens-game
+  - name: City Building
+    bgg_id: 1029
+    url: https://boardgamegeek.com/boardgamecategory/1029/city-building
+  - name: Civil War
+    bgg_id: 1102
+    url: https://boardgamegeek.com/boardgamecategory/1102/civil-war
+  - name: Civilization
+    bgg_id: 1015
+    url: https://boardgamegeek.com/boardgamecategory/1015/civilization
+  - name: Collectible Components
+    bgg_id: 1044
+    url: https://boardgamegeek.com/boardgamecategory/1044/collectible-components
+  - name: Comic Book / Strip
+    bgg_id: 1116
+    url: https://boardgamegeek.com/boardgamecategory/1116/comic-book-strip
+  - name: Deduction
+    bgg_id: 1039
+    url: https://boardgamegeek.com/boardgamecategory/1039/deduction
+  - name: Dice
+    bgg_id: 1017
+    url: https://boardgamegeek.com/boardgamecategory/1017/dice
+  - name: Economic
+    bgg_id: 1021
+    url: https://boardgamegeek.com/boardgamecategory/1021/economic
+  - name: Educational
+    bgg_id: 1094
+    url: https://boardgamegeek.com/boardgamecategory/1094/educational
+  - name: Electronic
+    bgg_id: 1072
+    url: https://boardgamegeek.com/boardgamecategory/1072/electronic
+  - name: Environmental
+    bgg_id: 1084
+    url: https://boardgamegeek.com/boardgamecategory/1084/environmental
+  - name: Expansion for Base-game
+    bgg_id: 1042
+    url: https://boardgamegeek.com/boardgamecategory/1042/expansion-for-base-game
+  - name: Exploration
+    bgg_id: 1020
+    url: https://boardgamegeek.com/boardgamecategory/1020/exploration
+  - name: Fan Expansion
+    bgg_id: 2687
+    url: https://boardgamegeek.com/boardgamecategory/2687/fan-expansion
+  - name: Fantasy
+    bgg_id: 1010
+    url: https://boardgamegeek.com/boardgamecategory/1010/fantasy
+  - name: Farming
+    bgg_id: 1013
+    url: https://boardgamegeek.com/boardgamecategory/1013/farming
+  - name: Fighting
+    bgg_id: 1046
+    url: https://boardgamegeek.com/boardgamecategory/1046/fighting
+  - name: Game System
+    bgg_id: 1119
+    url: https://boardgamegeek.com/boardgamecategory/1119/game-system
+  - name: Horror
+    bgg_id: 1024
+    url: https://boardgamegeek.com/boardgamecategory/1024/horror
+  - name: Humor
+    bgg_id: 1079
+    url: https://boardgamegeek.com/boardgamecategory/1079/humor
+  - name: Industry / Manufacturing
+    bgg_id: 1088
+    url: https://boardgamegeek.com/boardgamecategory/1088/industry-manufacturing
+  - name: Korean War
+    bgg_id: 1091
+    url: https://boardgamegeek.com/boardgamecategory/1091/korean-war
+  - name: Mafia
+    bgg_id: 1033
+    url: https://boardgamegeek.com/boardgamecategory/1033/mafia
+  - name: Math
+    bgg_id: 1104
+    url: https://boardgamegeek.com/boardgamecategory/1104/math
+  - name: Mature / Adult
+    bgg_id: 1118
+    url: https://boardgamegeek.com/boardgamecategory/1118/mature-adult
+  - name: Maze
+    bgg_id: 1059
+    url: https://boardgamegeek.com/boardgamecategory/1059/maze
+  - name: Medical
+    bgg_id: 2145
+    url: https://boardgamegeek.com/boardgamecategory/2145/medical
+  - name: Medieval
+    bgg_id: 1035
+    url: https://boardgamegeek.com/boardgamecategory/1035/medieval
+  - name: Memory
+    bgg_id: 1045
+    url: https://boardgamegeek.com/boardgamecategory/1045/memory
+  - name: Miniatures
+    bgg_id: 1047
+    url: https://boardgamegeek.com/boardgamecategory/1047/miniatures
+  - name: Modern Warfare
+    bgg_id: 1069
+    url: https://boardgamegeek.com/boardgamecategory/1069/modern-warfare
+  - name: Movies / TV / Radio theme
+    bgg_id: 1064
+    url: https://boardgamegeek.com/boardgamecategory/1064/movies-tv-radio-theme
+  - name: Murder / Mystery
+    bgg_id: 1040
+    url: https://boardgamegeek.com/boardgamecategory/1040/murder-mystery
+  - name: Music
+    bgg_id: 1054
+    url: https://boardgamegeek.com/boardgamecategory/1054/music
+  - name: Mythology
+    bgg_id: 1082
+    url: https://boardgamegeek.com/boardgamecategory/1082/mythology
+  - name: Napoleonic
+    bgg_id: 1051
+    url: https://boardgamegeek.com/boardgamecategory/1051/napoleonic
+  - name: Nautical
+    bgg_id: 1008
+    url: https://boardgamegeek.com/boardgamecategory/1008/nautical
+  - name: Negotiation
+    bgg_id: 1026
+    url: https://boardgamegeek.com/boardgamecategory/1026/negotiation
+  - name: Novel-based
+    bgg_id: 1093
+    url: https://boardgamegeek.com/boardgamecategory/1093/novel-based
+  - name: Number
+    bgg_id: 1098
+    url: https://boardgamegeek.com/boardgamecategory/1098/number
+  - name: Party Game
+    bgg_id: 1030
+    url: https://boardgamegeek.com/boardgamecategory/1030/party-game
+  - name: Pike and Shot
+    bgg_id: 2725
+    url: https://boardgamegeek.com/boardgamecategory/2725/pike-and-shot
+  - name: Pirates
+    bgg_id: 1090
+    url: https://boardgamegeek.com/boardgamecategory/1090/pirates
+  - name: Political
+    bgg_id: 1001
+    url: https://boardgamegeek.com/boardgamecategory/1001/political
+  - name: Post-Napoleonic
+    bgg_id: 2710
+    url: https://boardgamegeek.com/boardgamecategory/2710/post-napoleonic
+  - name: Prehistoric
+    bgg_id: 1036
+    url: https://boardgamegeek.com/boardgamecategory/1036/prehistoric
+  - name: Print & Play
+    bgg_id: 1120
+    url: https://boardgamegeek.com/boardgamecategory/1120/print-and-play
+  - name: Puzzle
+    bgg_id: 1028
+    url: https://boardgamegeek.com/boardgamecategory/1028/puzzle
+  - name: Racing
+    bgg_id: 1031
+    url: https://boardgamegeek.com/boardgamecategory/1031/racing
+  - name: Real-time
+    bgg_id: 1037
+    url: https://boardgamegeek.com/boardgamecategory/1037/real-time
+  - name: Religious
+    bgg_id: 1115
+    url: https://boardgamegeek.com/boardgamecategory/1115/religious
+  - name: Renaissance
+    bgg_id: 1070
+    url: https://boardgamegeek.com/boardgamecategory/1070/renaissance
+  - name: Science Fiction
+    bgg_id: 1016
+    url: https://boardgamegeek.com/boardgamecategory/1016/science-fiction
+  - name: Space Exploration
+    bgg_id: 1113
+    url: https://boardgamegeek.com/boardgamecategory/1113/space-exploration
+  - name: Spies / Secret Agents
+    bgg_id: 1081
+    url: https://boardgamegeek.com/boardgamecategory/1081/spies-secret-agents
+  - name: Sports
+    bgg_id: 1038
+    url: https://boardgamegeek.com/boardgamecategory/1038/sports
+  - name: Territory Building
+    bgg_id: 1086
+    url: https://boardgamegeek.com/boardgamecategory/1086/territory-building
+  - name: Third-party Expansion
+    bgg_id: 3129
+    url: https://boardgamegeek.com/boardgamecategory/3129/third-party-expansion
+  - name: Trains
+    bgg_id: 1034
+    url: https://boardgamegeek.com/boardgamecategory/1034/trains
+  - name: Transportation
+    bgg_id: 1011
+    url: https://boardgamegeek.com/boardgamecategory/1011/transportation
+  - name: Travel
+    bgg_id: 1097
+    url: https://boardgamegeek.com/boardgamecategory/1097/travel
+  - name: Trivia
+    bgg_id: 1027
+    url: https://boardgamegeek.com/boardgamecategory/1027/trivia
+  - name: Video Game Theme
+    bgg_id: 1101
+    url: https://boardgamegeek.com/boardgamecategory/1101/video-game-theme
+  - name: Vietnam War
+    bgg_id: 1109
+    url: https://boardgamegeek.com/boardgamecategory/1109/vietnam-war
+  - name: Wargame
+    bgg_id: 1019
+    url: https://boardgamegeek.com/boardgamecategory/1019/wargame
+  - name: Word Game
+    bgg_id: 1025
+    url: https://boardgamegeek.com/boardgamecategory/1025/word-game
+  - name: World War I
+    bgg_id: 1065
+    url: https://boardgamegeek.com/boardgamecategory/1065/world-war-i
+  - name: World War II
+    bgg_id: 1049
+    url: https://boardgamegeek.com/boardgamecategory/1049/world-war-ii
+  - name: Zombies
+    bgg_id: 2481
+    url: https://boardgamegeek.com/boardgamecategory/2481/zombies
+

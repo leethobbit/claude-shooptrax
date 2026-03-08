@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(pnpm --version)",
+      "Bash(npm install -g pnpm)",
+      "Bash(pnpm install)",
+      "Bash(pnpm --filter @shooptrax/shared install)",
+      "Bash(pnpm --filter @shooptrax/shared build)",
+      "Bash(pnpm approve-builds)",
+      "Bash(pnpm install --config.confirmModulesPurge=false)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); d[''pnpm'']={''onlyBuiltDependencies'':[''better-sqlite3'',''esbuild'']}; print\\(json.dumps\\(d,indent=2\\)\\)\")",
+      "Bash(pnpm --filter @shooptrax/server add better-sqlite3@9.6.0)",
+      "Bash(node -e \"const {DatabaseSync} = require\\(''node:sqlite''\\); const db = new DatabaseSync\\('':memory:''\\); db.exec\\(''CREATE TABLE t \\(id INTEGER\\)''\\); console.log\\(''node:sqlite works!''\\)\")",
+      "Bash(pnpm --filter @shooptrax/server build)",
+      "Bash(mkdir -p data)",
+      "Bash(DB_PATH=./data/test.db CSV_PATH=./data/nonexistent.csv SERVER_PORT=3001 API_KEY=test timeout 5 node --experimental-sqlite apps/server/dist/index.js)",
+      "Bash(npx create-expo-app@latest mobile --template blank-typescript --no-install)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(echo \"JAVA_HOME=$JAVA_HOME\")",
+      "Bash(java -version)",
+      "Bash(javac -version)",
+      "Bash(where java)",
+      "Read(//c/Program Files/Java/**)",
+      "Read(//c/Program Files/Common Files/Oracle/Java/javapath_target_2072572375/**)",
+      "Bash(reg query \"HKLM\\\\SOFTWARE\\\\JavaSoft\\\\JDK\")",
+      "Bash(reg query \"HKLM\\\\SOFTWARE\\\\JavaSoft\\\\JDK\\\\17.0.9\" /v JavaHome)",
+      "Bash(reg query \"HKLM\\\\SOFTWARE\\\\JavaSoft\\\\JDK\\\\17.0.9\")",
+      "Bash(pnpm --filter @shooptrax/server add @fastify/static)",
+      "Bash(pnpm --filter @shooptrax/web build)",
+      "Bash(cmd /c \"rmdir /s /q r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile\")",
+      "Bash(powershell -Command \"Remove-Item -Recurse -Force ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile''\")",
+      "Bash(powershell -Command \"Remove-Item -Recurse -Force ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile\\\\node_modules'' -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile\\\\src'' -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile\\\\android'' -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile\\\\assets'' -ErrorAction SilentlyContinue; Get-ChildItem ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile'' -File | Remove-Item -Force -ErrorAction SilentlyContinue; Write-Host ''Done''; Get-ChildItem ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile'' -ErrorAction SilentlyContinue | Select-Object Name\")",
+      "Bash(powershell -Command \"Remove-Item -Recurse -Force ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile'' -ErrorAction SilentlyContinue; if \\(Test-Path ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile''\\) { Write-Host ''Still exists'' } else { Write-Host ''Removed'' }\")",
+      "Bash(powershell -Command \"Get-ChildItem -Recurse ''r:\\\\repos\\\\claude-shooptrax\\\\apps\\\\mobile'' 2>&1 | Select-Object FullName | Format-List\")"
+    ]
+  }
+}
