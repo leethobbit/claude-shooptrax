@@ -16,11 +16,14 @@ const canDecodeImage = () =>
   typeof window !== "undefined" &&
   ("BarcodeDetector" in window || window.isSecureContext);
 
+const DECODE_TIMEOUT_MS = 10_000;
+
 async function decodeImageFile(file: File): Promise<string | null> {
   const url = URL.createObjectURL(file);
-  try {
-    // BarcodeDetector — native Chrome/Edge, works on HTTP
-    if ("BarcodeDetector" in window) {
+
+  // BarcodeDetector — native Chrome/Edge, works on HTTP
+  if ("BarcodeDetector" in window) {
+    try {
       const img = new Image();
       img.src = url;
       await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = rej; });
@@ -30,17 +33,25 @@ async function decodeImageFile(file: File): Promise<string | null> {
       const barcodes = await detector.detect(img);
       const match = barcodes.find((b) => /^\d{8,14}$/.test(b.rawValue));
       return match?.rawValue ?? null;
+    } finally {
+      URL.revokeObjectURL(url);
     }
-
-    // @zxing/browser — secure context only
-    const { BrowserMultiFormatReader } = await import("@zxing/browser");
-    const codeReader = new BrowserMultiFormatReader();
-    const result = await codeReader.decodeFromImageUrl(url);
-    const text = result.getText();
-    return /^\d{8,14}$/.test(text) ? text : null;
-  } finally {
-    URL.revokeObjectURL(url);
   }
+
+  // @zxing/browser — secure context only
+  // Revoke the object URL only after ZXing finishes loading it, not on timeout.
+  const { BrowserMultiFormatReader } = await import("@zxing/browser");
+  const codeReader = new BrowserMultiFormatReader();
+  const decodePromise = codeReader.decodeFromImageUrl(url);
+  void decodePromise.finally(() => URL.revokeObjectURL(url));
+
+  const timeoutPromise = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new Error("Timed out")), DECODE_TIMEOUT_MS)
+  );
+
+  const result = await Promise.race([decodePromise, timeoutPromise]);
+  const text = result.getText();
+  return /^\d{8,14}$/.test(text) ? text : null;
 }
 
 export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
@@ -63,6 +74,9 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
 
     async function start() {
       try {
+        if (!navigator.mediaDevices?.getUserMedia) {
+          throw Object.assign(new Error("Camera not available in this browser or context. Try HTTPS."), { name: "NotSupportedError" });
+        }
         const { BrowserMultiFormatReader } = await import("@zxing/browser");
         if (stopped) return;
         const codeReader = new BrowserMultiFormatReader();
@@ -85,6 +99,8 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
         const e = err as DOMException;
         if (e.name === "NotAllowedError") setLiveError("Camera permission denied");
         else if (e.name === "NotFoundError") setLiveError("No camera found");
+        else if (e.name === "NotSupportedError" || (err as Error).message?.includes("mediaDevices"))
+          setLiveError("Camera not available. Try accessing via HTTPS.");
         else setLiveError((err as Error).message || "Failed to start camera");
         setLiveStatus("error");
       }
@@ -93,6 +109,12 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
     void start();
     return () => { stopped = true; controls?.stop(); };
   }, [useLive, onDetected]);
+
+  function resetCapture() {
+    setCaptureStatus("idle");
+    setCaptureError("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
 
   async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -108,8 +130,11 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
         setCaptureStatus("error");
         if (fileInputRef.current) fileInputRef.current.value = "";
       }
-    } catch {
-      setCaptureError("No barcode found — try a clearer photo.");
+    } catch (err) {
+      const msg = err instanceof Error && err.message === "Timed out"
+        ? "Scan timed out — try a clearer photo."
+        : "No barcode found — try a clearer photo.";
+      setCaptureError(msg);
       setCaptureStatus("error");
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
@@ -152,7 +177,12 @@ export function BarcodeScanner({ onDetected, onClose }: BarcodeScannerProps) {
               />
             </label>
             {captureStatus === "error" && (
-              <p className="scanner-capture-error">{captureError}</p>
+              <>
+                <p className="scanner-capture-error">{captureError}</p>
+                <button className="btn-secondary scanner-retry-btn" onClick={resetCapture}>
+                  Try again
+                </button>
+              </>
             )}
           </div>
         )}

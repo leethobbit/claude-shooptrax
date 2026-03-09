@@ -17,5 +17,6 @@ export async function apiKeyAuth(request: FastifyRequest, reply: FastifyReply): 
   const token = authHeader.slice("Bearer ".length).trim();
   if (token !== apiKey) {
     reply.code(401).send({ error: "Invalid API key" });
+    return;
   }
 }

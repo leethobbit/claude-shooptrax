@@ -3,6 +3,13 @@ import { SYNC_ALLOWED_TABLES, type SyncQueueItem, type SyncError } from "@shoopt
 
 const ALLOWED_TABLES = new Set<string>(SYNC_ALLOWED_TABLES);
 
+const ALLOWED_COLUMNS: Record<string, Set<string>> = {
+  collection: new Set(["id", "game_id", "status", "added_at", "updated_at", "synced_at"]),
+  players: new Set(["id", "name", "created_at", "updated_at", "synced_at"]),
+  plays: new Set(["id", "game_id", "played_at", "duration_minutes", "location", "notes", "created_at", "updated_at", "synced_at"]),
+  play_participants: new Set(["id", "play_id", "player_id", "score", "is_winner"]),
+};
+
 export function processSyncOperations(
   db: Db,
   operations: SyncQueueItem[]
@@ -48,7 +55,8 @@ export function processSyncOperations(
 }
 
 function applyInsert(db: Db, table: string, payload: Record<string, unknown>): void {
-  const keys = Object.keys(payload);
+  const allowedCols = ALLOWED_COLUMNS[table];
+  const keys = Object.keys(payload).filter((k) => allowedCols?.has(k));
   if (keys.length === 0) throw new Error("Empty payload for INSERT");
 
   const cols = keys.join(", ");
@@ -64,7 +72,8 @@ function applyUpdate(
   payload: Record<string, unknown>,
   recordId: string
 ): void {
-  const keys = Object.keys(payload).filter((k) => k !== "id");
+  const allowedCols = ALLOWED_COLUMNS[table];
+  const keys = Object.keys(payload).filter((k) => k !== "id" && allowedCols?.has(k));
   if (keys.length === 0) return; // Nothing to update
 
   const setClause = keys.map((k) => `${k} = ?`).join(", ");
