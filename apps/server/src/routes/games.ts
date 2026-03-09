@@ -1,5 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { getDb } from "../db/connection.js";
+import { bggSearch } from "../services/bgg-proxy.js";
+import { upcLookup } from "../services/upc-lookup.js";
 
 export async function gamesRoutes(app: FastifyInstance): Promise<void> {
   app.get<{
@@ -63,5 +65,20 @@ export async function gamesRoutes(app: FastifyInstance): Promise<void> {
     }
 
     reply.send(row);
+  });
+
+  app.get<{ Params: { upc: string } }>("/games/barcode/:upc", async (request, reply) => {
+    const { upc } = request.params;
+    if (!/^\d{8,14}$/.test(upc)) {
+      reply.code(400).send({ error: "Invalid barcode format" });
+      return;
+    }
+    const productName = await upcLookup(upc);
+    if (!productName) {
+      reply.send({ results: [], productName: null });
+      return;
+    }
+    const results = await bggSearch(productName);
+    reply.send({ results, productName });
   });
 }

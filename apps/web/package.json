@@ -1,7 +1,7 @@
 {
   "name": "@shooptrax/web",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,9 +11,10 @@
   "dependencies": {
     "@shooptrax/shared": "workspace:*",
     "@tanstack/react-query": "^5.74.4",
+    "@zxing/browser": "^0.1.5",
     "dayjs": "^1.11.13",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "uuid": "^11.0.5",
     "zod": "^3.24.1",
     "zustand": "^5.0.3"

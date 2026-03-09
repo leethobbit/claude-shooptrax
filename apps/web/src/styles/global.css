@@ -181,6 +181,11 @@ a {
   background: var(--color-bg);
   z-index: 10;
 }
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
 .search-input {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -188,6 +193,127 @@ a {
   padding: 10px 14px;
   font-size: 16px;
   width: 100%;
+}
+.scan-button {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text-muted);
+  transition: color 0.15s, border-color 0.15s;
+}
+.scan-button:active {
+  color: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+/* Section title with inline action */
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 16px;
+}
+.clear-button {
+  font-size: 13px;
+  color: var(--color-primary-light);
+  padding: 2px 0;
+}
+
+/* Barcode scanner overlay */
+.scanner-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+.scanner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  background: rgba(0, 0, 0, 0.7);
+  position: relative;
+  z-index: 10;
+}
+.scanner-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+.scanner-close {
+  font-size: 20px;
+  color: var(--color-text);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scanner-body {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.scanner-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scanner-reticle {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 240px;
+  height: 160px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.scanner-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+.scanner-error {
+  color: #fca5a5;
+}
+.scanner-capture {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px 24px;
+}
+.scanner-capture-hint {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.5;
+}
+.scanner-capture-btn {
+  width: auto;
+  padding: 13px 40px;
+  cursor: pointer;
+}
+.scanner-capture-error {
+  color: #fca5a5;
+  font-size: 14px;
+  text-align: center;
 }
 
 /* Thumbnail */
