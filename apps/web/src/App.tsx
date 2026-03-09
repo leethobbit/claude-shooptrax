@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { TabBar, type TabId } from "./components/TabBar";
 import { Dashboard } from "./screens/Dashboard";
 import { Collection } from "./screens/Collection";
@@ -7,6 +7,7 @@ import { Stats } from "./screens/Stats";
 import { GameDetail } from "./screens/GameDetail";
 import { LogPlay } from "./screens/LogPlay";
 import { Settings } from "./screens/Settings";
+import { useAppStore } from "./stores/useAppStore";
 
 type Modal =
   | { type: "game"; bggId: string; title: string }
@@ -16,6 +17,16 @@ type Modal =
 export default function App() {
   const [tab, setTab] = useState<TabId>("dashboard");
   const [modal, setModal] = useState<Modal | null>(null);
+  const { serverUrl } = useAppStore();
+
+  // Auto-open settings on first load when server isn't configured yet
+  useEffect(() => {
+    if (!serverUrl) {
+      setModal({ type: "settings" });
+    }
+    // Only runs once on mount — intentionally not re-running when serverUrl changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const openGame = (bggId: string, title: string) =>
     setModal({ type: "game", bggId, title });

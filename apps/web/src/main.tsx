@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./styles/global.css";
 import App from "./App";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { flushSyncQueue, refreshPendingCount } from "./services/sync";
 
 const queryClient = new QueryClient({
@@ -43,8 +44,10 @@ function Root() {
 const container = document.getElementById("root")!;
 createRoot(container).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <Root />
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <Root />
+      </QueryClientProvider>
+    </ErrorBoundary>
   </StrictMode>
 );

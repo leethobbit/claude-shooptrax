@@ -6,6 +6,11 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// In Docker dev, VITE_SERVER_PROXY=http://server:3000 routes to the server container.
+// When running locally outside Docker, falls back to localhost:3000.
+const serverProxy = process.env["VITE_SERVER_PROXY"] ?? "http://localhost:3000";
+const API_PATHS = ["/collection", "/plays", "/players", "/stats", "/games", "/bgg", "/sync", "/backup", "/health"];
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -52,6 +57,14 @@ export default defineConfig({
               expiration: { maxAgeSeconds: 60 * 60 * 24 * 7 },
             },
           },
+          {
+            urlPattern: /\/games\/barcode\//,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "api-barcode",
+              expiration: { maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
         ],
       },
       manifest: {
@@ -70,16 +83,8 @@ export default defineConfig({
     }),
   ],
   server: {
-    proxy: {
-      "/collection": "http://localhost:3000",
-      "/plays": "http://localhost:3000",
-      "/players": "http://localhost:3000",
-      "/stats": "http://localhost:3000",
-      "/games": "http://localhost:3000",
-      "/bgg": "http://localhost:3000",
-      "/sync": "http://localhost:3000",
-      "/backup": "http://localhost:3000",
-      "/health": "http://localhost:3000",
-    },
+    host: true,  // bind to 0.0.0.0 so Docker port mapping works
+    port: 5173,
+    proxy: Object.fromEntries(API_PATHS.map((p) => [p, serverProxy])),
   },
 });

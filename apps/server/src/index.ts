@@ -1,5 +1,6 @@
 import "dotenv/config";
 import path from "path";
+import fs from "fs";
 import { fileURLToPath } from "url";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
@@ -8,6 +9,7 @@ import { getDb, closeDb } from "./db/connection.js";
 import { runMigrations } from "./db/migrations.js";
 import { seedCatalog } from "./db/seed-catalog.js";
 import { initBggProxy } from "./services/bgg-proxy.js";
+import { initUpcLookup } from "./services/upc-lookup.js";
 import { apiKeyAuth } from "./middleware/auth.js";
 import { healthRoutes } from "./routes/health.js";
 import { gamesRoutes } from "./routes/games.js";
@@ -27,6 +29,7 @@ async function main(): Promise<void> {
   const db = getDb();
   runMigrations(db);
   initBggProxy(db);
+  initUpcLookup(db);
 
   // Seed game catalog from CSV (idempotent)
   await seedCatalog(db, CSV_PATH);
@@ -65,8 +68,23 @@ async function main(): Promise<void> {
     await protectedApp.register(statsRoutes);
   });
 
-  // SPA fallback — serve index.html for any unmatched route
-  app.setNotFoundHandler((_request, reply) => {
+  // SPA fallback — serve index.html for any unmatched non-API route
+  app.setNotFoundHandler((request, reply) => {
+    // API routes that aren't found should return 404 JSON, not the SPA
+    if (request.url.startsWith("/api/") || request.url.startsWith("/health") ||
+        request.url.startsWith("/games") || request.url.startsWith("/bgg") ||
+        request.url.startsWith("/sync") || request.url.startsWith("/backup") ||
+        request.url.startsWith("/collection") || request.url.startsWith("/plays") ||
+        request.url.startsWith("/players") || request.url.startsWith("/stats")) {
+      reply.code(404).send({ error: "Not found" });
+      return;
+    }
+    // For all other routes, try to serve the SPA shell
+    const indexPath = path.join(__dirname, "../public/index.html");
+    if (!fs.existsSync(indexPath)) {
+      reply.code(503).send({ error: "Web UI not built. Run: pnpm --filter @shooptrax/web build" });
+      return;
+    }
     reply.sendFile("index.html");
   });
 

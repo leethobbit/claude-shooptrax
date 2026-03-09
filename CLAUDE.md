@@ -65,9 +65,36 @@ Breaking changes: append `!` after the type/scope, and add `BREAKING CHANGE:` in
 - `apps/web/dist/` build output
 - `data/*.db` SQLite database files
 
+## Running the App
+
+All dev and production deployment is Docker-based.
+
+### Development
+```bash
+pnpm docker:dev
+# → Fastify (tsx --watch) on :3000
+# → Vite HMR dev server on :5173
+# Open http://localhost:5173
+```
+
+Mounts only source directories (`src/`, `index.html`, `vite.config.ts`) — `node_modules` stays in the container. Code changes hot-reload automatically.
+
+### Production
+```bash
+pnpm docker:prod
+# → Single container: Fastify serves the built PWA + API on :3000
+# Open http://localhost:3000 (or your NAS address)
+```
+
+### Underlying commands
+```bash
+docker compose -f docker-compose.dev.yml up --build   # dev
+docker compose up --build                              # prod
+```
+
 ## Project-Specific Notes
 
-- Run `pnpm --filter @shooptrax/shared build` before building `web` or `server`
-- The PWA is served as static files from `apps/server/public/` — this directory is populated by the Docker build, not committed
-- The `@shooptrax/shared` package is aliased to its TypeScript source in `vite.config.ts` to avoid CJS resolution issues
+- `@shooptrax/shared` is aliased to its TypeScript source in `vite.config.ts` to avoid CJS resolution issues in Vite
 - `node:sqlite` requires `--experimental-sqlite` flag (included in Dockerfile CMD and dev script)
+- The PWA build output (`apps/web/dist/`) is copied to `apps/server/public/` during the production Docker build only — never committed
+- `VITE_SERVER_PROXY` env var controls the Vite proxy target: `http://server:3000` in Docker, `http://localhost:3000` locally

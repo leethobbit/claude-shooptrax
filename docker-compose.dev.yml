@@ -1,0 +1,50 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    # Build shared first (tsx resolves @shooptrax/shared via its dist/), then start the server
+    command: sh -c "pnpm --filter @shooptrax/shared build && pnpm --filter @shooptrax/server dev"
+    ports:
+      - "${SERVER_PORT:-3000}:3000"
+    volumes:
+      - ./apps/server:/app/apps/server
+      - server_node_modules:/app/apps/server/node_modules
+      - ./packages/shared:/app/packages/shared
+      - shared_node_modules:/app/packages/shared/node_modules
+      - ./data:/app/data
+      - node_modules:/app/node_modules
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - SERVER_PORT=3000
+      - DB_PATH=/app/data/shooptrax.db
+      - CSV_PATH=/app/data/boardgames.csv
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: pnpm --filter @shooptrax/web dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # Mount the entire web app directory — avoids single-file mount issues on Docker Desktop Windows
+      - ./apps/web:/app/apps/web
+      - ./packages/shared:/app/packages/shared
+      - shared_node_modules:/app/packages/shared/node_modules
+      - node_modules:/app/node_modules
+      - web_node_modules:/app/apps/web/node_modules
+    environment:
+      - VITE_SERVER_PROXY=http://server:3000
+    depends_on:
+      - server
+
+volumes:
+  # Named volume keeps node_modules inside the Docker VM (fast, avoids Windows FS issues)
+  node_modules:
+  # Per-workspace node_modules — pnpm symlinks here get hidden by the web volume mount otherwise
+  web_node_modules:
+  shared_node_modules:
+  server_node_modules:
